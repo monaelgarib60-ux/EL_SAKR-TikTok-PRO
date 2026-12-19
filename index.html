@@ -5,14 +5,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101626">
+
   <meta name="description" content="EL_SAKR TikTok PRO - أدوات صناعة المحتوى وإرشادات أمان الحساب">
+
   <title>EL_SAKR TikTok PRO</title>
 
+  <!-- Main Styles -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tools-style.css">
+
+  <!-- Security Styles -->
   <link rel="stylesheet" href="security-style.css">
   <link rel="stylesheet" href="security-ui-style.css">
+
+  <!-- Content Styles -->
   <link rel="stylesheet" href="content-tools.css">
+
+  <!-- Final App Design -->
+  <link rel="stylesheet" href="app-final.css">
 </head>
 
 <body>
@@ -30,9 +40,12 @@
     </header>
 
     <main>
+
       <section class="welcome-section">
         <h2>مرحباً بك في EL_SAKR</h2>
-        <p>مركز أدوات صناعة المحتوى وإرشادات أمان الحساب.</p>
+        <p>
+          مركز أدوات صناعة المحتوى وإرشادات أمان الحساب.
+        </p>
       </section>
 
       <section class="tools-grid">
@@ -52,22 +65,37 @@
         <button class="tool-card" data-tool="home" type="button">
           <span>🏠</span>
           <h3>الرئيسية</h3>
-          <p>العودة إلى الصفحة الرئيسية.</p>
+          <p>العودة للصفحة الرئيسية.</p>
         </button>
 
       </section>
 
       <section id="dynamicSection"></section>
+
     </main>
 
     <nav class="bottom-nav">
-      <button type="button" data-tool="home">🏠<span>الرئيسية</span></button>
-      <button type="button" data-tool="content">🚀<span>المحتوى</span></button>
-      <button type="button" data-tool="security">🛡️<span>الأمان</span></button>
+
+      <button type="button" data-tool="home">
+        🏠
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" data-tool="content">
+        🚀
+        <span>المحتوى</span>
+      </button>
+
+      <button type="button" data-tool="security">
+        🛡️
+        <span>الأمان</span>
+      </button>
+
     </nav>
 
   </div>
 
+  <!-- JavaScript Files -->
   <script src="tools.js" defer></script>
   <script src="security.js" defer></script>
   <script src="content-tools.js" defer></script>
