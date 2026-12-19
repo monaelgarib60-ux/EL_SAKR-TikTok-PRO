@@ -1,0 +1,118 @@
+
+/* EL_SAKR TikTok PRO - Content Tools */
+
+.content-tools {
+  width: 100%;
+  padding: 16px;
+  direction: rtl;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.content-tools * {
+  box-sizing: border-box;
+}
+
+.content-header {
+  margin-bottom: 20px;
+}
+
+.content-header h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.content-header p {
+  color: #aeb6ca;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.content-tool-card {
+  background: #171d2d;
+  border: 1px solid #29334c;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.content-tool-card h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.content-tool-card input,
+.content-tool-card textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #39445f;
+  outline: none;
+  background: #101626;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.content-tool-card input:focus,
+.content-tool-card textarea:focus {
+  border-color: #8b5cff;
+}
+
+.content-tool-card textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.content-action-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #286cff, #8b4dff);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.content-result {
+  margin-top: 13px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #101626;
+  border: 1px solid #303b57;
+  color: #dbe2f5;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.content-copy-btn {
+  padding: 9px 14px;
+  margin-top: 10px;
+  border: 1px solid #7154c7;
+  border-radius: 9px;
+  background: #282044;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.content-action-btn:active,
+.content-copy-btn:active {
+  transform: scale(0.98);
+}
+
+.content-tip {
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: #20243a;
+  border: 1px solid #594b91;
+  color: #d5d2ff;
+  font-size: 13px;
+  line-height: 1.8;
+}
