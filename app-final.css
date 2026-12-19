@@ -1,0 +1,174 @@
+
+/* EL_SAKR TikTok PRO - Final UI */
+
+:root {
+  --sakr-bg: #101626;
+  --sakr-card: #171d2d;
+  --sakr-border: #29334c;
+  --sakr-text: #ffffff;
+  --sakr-muted: #aeb6ca;
+  --sakr-primary: #286cff;
+  --sakr-purple: #8b4dff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--sakr-bg);
+  color: var(--sakr-text);
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 90px;
+}
+
+.app-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--sakr-border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo > span {
+  font-size: 38px;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.logo p {
+  margin: 4px 0 0;
+  color: #a98aff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.welcome-section {
+  padding: 25px 18px;
+}
+
+.welcome-section h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.welcome-section p {
+  color: var(--sakr-muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 16px 20px;
+}
+
+.tool-card {
+  min-width: 0;
+  padding: 18px 12px;
+  text-align: right;
+  color: white;
+  background: var(--sakr-card);
+  border: 1px solid var(--sakr-border);
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.tool-card > span {
+  font-size: 27px;
+}
+
+.tool-card h3 {
+  margin: 12px 0 7px;
+  font-size: 15px;
+}
+
+.tool-card p {
+  margin: 0;
+  color: var(--sakr-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tool-card:active {
+  transform: scale(.98);
+}
+
+#dynamicSection {
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+  background: #171d2d;
+  border-top: 1px solid var(--sakr-border);
+  z-index: 100;
+}
+
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.bottom-nav button span {
+  font-size: 11px;
+  color: var(--sakr-muted);
+}
+
+@media (max-width: 380px) {
+  .tools-grid {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .tool-card {
+    padding: 14px 9px;
+  }
+}
