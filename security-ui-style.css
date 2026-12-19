@@ -1,0 +1,132 @@
+
+/* EL_SAKR TikTok PRO - Security UI */
+
+.security-container {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+.security-container * {
+  box-sizing: border-box;
+}
+
+.security-header h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.security-header p {
+  color: #aeb6ca;
+  line-height: 1.8;
+}
+
+.security-progress {
+  padding: 16px;
+  margin: 18px 0;
+  background: #171d2d;
+  border: 1px solid #29334c;
+  border-radius: 15px;
+}
+
+.security-progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.security-progress-bar {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #303950;
+  border-radius: 20px;
+}
+
+.security-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1677ff, #9b5cff);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.security-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 11px;
+  background: #171d2d;
+  border: 1px solid #29334c;
+  border-radius: 13px;
+  transition: 0.2s ease;
+}
+
+.security-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.security-check-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.security-check-content h3 {
+  font-size: 15px;
+  margin: 0 0 7px;
+  color: #ffffff;
+}
+
+.security-check-content p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #aeb6ca;
+  margin: 0;
+}
+
+.security-importance {
+  display: inline-block;
+  margin-top: 9px;
+  color: #bda5ff;
+  font-size: 11px;
+}
+
+.security-complete {
+  border-color: #287b63;
+  background: #142a29;
+}
+
+.security-note {
+  padding: 14px;
+  margin-top: 18px;
+  background: #20243a;
+  border: 1px solid #594b91;
+  border-radius: 12px;
+  color: #d5d2ff;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.security-reset {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, #286cff, #8b4dff);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.security-reset:active {
+  transform: scale(0.98);
+}
