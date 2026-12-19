@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10111a">
-  <meta name="description" content="EL SAKR TikTok PRO - أدوات صناعة المحتوى واستوديو الفيديو">
   <title>EL SAKR TikTok PRO</title>
 
   <link rel="stylesheet" href="style.css">
@@ -15,20 +14,19 @@
   <link rel="stylesheet" href="content-tools.css">
   <link rel="stylesheet" href="app-final.css">
   <link rel="stylesheet" href="video-studio.css">
+  <link rel="stylesheet" href="story-studio.css">
 </head>
 
 <body>
-
   <header class="main-header">
     <div class="logo">🦅 EL SAKR</div>
     <p>EL SAKR TikTok PRO</p>
   </header>
 
   <main class="main-container">
-
     <section class="welcome-section">
       <h1>مرحباً بك في EL SAKR</h1>
-      <p>منصتك لصناعة محتوى TikTok بطريقة أسهل.</p>
+      <p>منصتك لصناعة محتوى TikTok.</p>
     </section>
 
     <nav class="main-navigation">
@@ -36,32 +34,31 @@
       <button type="button" data-tool="content">أدوات المحتوى</button>
       <button type="button" data-tool="security">حماية الحساب</button>
       <button type="button" data-tool="video">استوديو الفيديو AI</button>
+      <button type="button" data-tool="story">صناعة القصص AI</button>
     </nav>
 
     <section id="dynamicSection"></section>
 
     <section id="videoStudioSection" hidden>
       <section class="video-studio" dir="rtl">
-
         <div class="studio-header">
           <span class="studio-badge">EL SAKR AI</span>
           <h2>🎬 استوديو صناعة الفيديو</h2>
-          <p>جهّز أفكارك وصورك لإنشاء فيديوهات TikTok.</p>
+          <p>جهّز أفكارك وصورك للفيديو.</p>
         </div>
 
         <div class="studio-card">
-          <label for="videoIdea">💡 اكتب فكرة الفيديو</label>
-          <textarea id="videoIdea"
-            placeholder="مثلاً: فيديو عن أجمل أهداف كرة القدم..."></textarea>
+          <label for="videoIdea">💡 فكرة الفيديو</label>
+          <textarea id="videoIdea"></textarea>
 
-          <label for="videoImage">🖼️ ارفع صورة (اختياري)</label>
+          <label for="videoImage">🖼️ ارفع صورة</label>
           <input type="file" id="videoImage" accept="image/*">
 
           <div id="imagePreview" class="image-preview">
             معاينة الصورة ستظهر هنا
           </div>
 
-          <label for="videoStyle">🎨 أسلوب الفيديو</label>
+          <label for="videoStyle">🎨 الأسلوب</label>
           <select id="videoStyle">
             <option value="cinematic">سينمائي</option>
             <option value="football">كرة قدم</option>
@@ -70,9 +67,9 @@
             <option value="social">سوشيال ميديا</option>
           </select>
 
-          <label for="videoRatio">📱 مقاس الفيديو</label>
+          <label for="videoRatio">📱 المقاس</label>
           <select id="videoRatio">
-            <option value="9:16">عمودي 9:16 - TikTok</option>
+            <option value="9:16">عمودي 9:16</option>
             <option value="16:9">أفقي 16:9</option>
             <option value="1:1">مربع 1:1</option>
           </select>
@@ -88,6 +85,41 @@
       </section>
     </section>
 
+    <section id="storyStudioSection" hidden>
+      <section class="story-studio" dir="rtl">
+        <div class="story-heading">
+          <h2>🦅 EL_SAKR AI STORY MAKER</h2>
+          <p>حوّل فكرتك إلى قصة متعددة المشاهد.</p>
+        </div>
+
+        <div class="story-panel">
+          <label for="storyInput">📝 اكتب قصتك</label>
+          <textarea id="storyInput"
+            placeholder="مثلاً: طفل يحلم أن يصبح لاعب كرة قدم مشهوراً..."></textarea>
+
+          <label for="sceneCount">🎬 عدد المشاهد</label>
+          <select id="sceneCount">
+            <option value="3">3 مشاهد</option>
+            <option value="5" selected>5 مشاهد</option>
+          </select>
+
+          <div class="story-actions">
+            <button type="button" id="generateScenesBtn">
+              ✨ تقسيم القصة
+            </button>
+            <button type="button" id="downloadScenesBtn">
+              📥 تحميل الأوصاف
+            </button>
+          </div>
+
+          <div id="storyScenes" class="story-scenes">
+            <div class="story-empty">
+              اكتب قصتك واضغط تقسيم القصة.
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
   </main>
 
   <footer class="main-footer">
@@ -101,38 +133,31 @@
   <script src="content-tools-ui.js" defer></script>
   <script src="app-integration.js" defer></script>
   <script src="video-studio.js" defer></script>
+  <script src="story-engine.js" defer></script>
+  <script src="story-studio-ui.js" defer></script>
   <script src="script.js" defer></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const buttons = document.querySelectorAll('[data-tool]');
-      const dynamicSection = document.getElementById("dynamicSection");
-      const videoSection = document.getElementById("videoStudioSection");
+      const dynamic = document.getElementById("dynamicSection");
+      const video = document.getElementById("videoStudioSection");
+      const story = document.getElementById("storyStudioSection");
 
-      buttons.forEach(button => {
+      document.querySelectorAll("[data-tool]").forEach(button => {
         button.addEventListener("click", () => {
           const tool = button.dataset.tool;
 
-          if (tool === "video") {
-            dynamicSection.hidden = true;
-            videoSection.hidden = false;
-          } else {
-            videoSection.hidden = true;
-            dynamicSection.hidden = false;
-          }
+          video.hidden = tool !== "video";
+          story.hidden = tool !== "story";
+          dynamic.hidden = tool === "video" || tool === "story";
 
           if (tool === "home") {
-            dynamicSection.innerHTML = `
-              <div class="welcome-section">
-                <h2>🦅 EL SAKR TikTok PRO</h2>
-                <p>اختار الأداة اللي عايز تستخدمها.</p>
-              </div>
-            `;
+            dynamic.innerHTML =
+              '<div class="welcome-section"><h2>🦅 EL SAKR</h2><p>اختار الأداة التي تريد استخدامها.</p></div>';
           }
         });
       });
     });
   </script>
-
 </body>
 </html>
