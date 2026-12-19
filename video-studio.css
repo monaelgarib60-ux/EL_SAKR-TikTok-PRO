@@ -1,0 +1,131 @@
+
+.video-studio {
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 18px;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.studio-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.studio-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.studio-header h2 {
+  font-size: 25px;
+  margin: 15px 0 8px;
+}
+
+.studio-header p {
+  color: #aaa;
+}
+
+.studio-card {
+  background: #171923;
+  border: 1px solid #303444;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.studio-card label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.studio-card textarea,
+.studio-card select,
+.studio-card input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #41465a;
+  background: #222635;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.studio-card textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.studio-card input[type="file"] {
+  cursor: pointer;
+}
+
+.image-preview {
+  min-height: 130px;
+  border: 2px dashed #555b70;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #aaa;
+  overflow: hidden;
+  text-align: center;
+}
+
+.image-preview img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+#prepareVideoBtn {
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+#prepareVideoBtn:active {
+  transform: scale(.98);
+}
+
+.video-result {
+  background: #222635;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 65px;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
+.video-result video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .video-studio {
+    padding: 10px;
+  }
+
+  .studio-card {
+    padding: 14px;
+  }
+
+  .studio-header h2 {
+    font-size: 21px;
+  }
+}
