@@ -1,0 +1,138 @@
+/* EL_SAKR PRO - Tools Design */
+
+.dynamic-section {
+    animation: sakrAppear .35s ease;
+    scroll-margin-top: 20px;
+}
+
+.dynamic-section[hidden] {
+    display: none;
+}
+
+.dynamic-section .account-box {
+    background: linear-gradient(145deg, #151e30, #0d1422);
+    border: 1px solid rgba(72, 145, 255, .2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+.dynamic-section .section-heading {
+    margin-bottom: 14px;
+}
+
+.dynamic-section label {
+    display: block;
+    color: #b8c8df;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.dynamic-section input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #293b56;
+    border-radius: 12px;
+    outline: none;
+    background: #080d19;
+    color: white;
+    font-size: 13px;
+    direction: rtl;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.dynamic-section input:focus {
+    border-color: #168bff;
+    box-shadow: 0 0 0 3px rgba(22, 139, 255, .12);
+}
+
+.dynamic-section .primary-btn {
+    margin-bottom: 10px;
+    transition: transform .2s, opacity .2s;
+}
+
+.dynamic-section .primary-btn:active {
+    transform: scale(.97);
+}
+
+#toolContent {
+    line-height: 2;
+}
+
+#result {
+    padding: 14px;
+    border-radius: 13px;
+    background: rgba(22, 139, 255, .07);
+    border: 1px solid rgba(22, 139, 255, .15);
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #e1eaff;
+}
+
+#result p {
+    margin-bottom: 10px;
+}
+
+#result p:last-child {
+    margin-bottom: 0;
+}
+
+#result a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #50a8ff;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+#result a:hover {
+    text-decoration: underline;
+}
+
+.result-copy-btn {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 12px;
+    border: 1px solid rgba(22, 139, 255, .35);
+    border-radius: 11px;
+    background: rgba(22, 139, 255, .12);
+    color: #80bdff;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.result-copy-btn:active {
+    background: rgba(22, 139, 255, .25);
+}
+
+.tool-result-item {
+    padding: 12px;
+    margin-bottom: 9px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(255, 255, 255, .06);
+    color: #e4edff;
+    font-size: 12px;
+}
+
+@keyframes sakrAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 360px) {
+    .dynamic-section .account-box {
+        padding: 14px;
+    }
+
+    #result {
+        font-size: 12px;
+    }
+}
