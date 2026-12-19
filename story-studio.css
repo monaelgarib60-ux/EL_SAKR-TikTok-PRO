@@ -1,0 +1,111 @@
+
+.story-studio {
+  width: 100%;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 16px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.story-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.story-heading h2 {
+  font-size: 25px;
+  color: #facc15;
+}
+
+.story-heading p {
+  color: #aaa;
+}
+
+.story-panel {
+  background: #171923;
+  border: 1px solid #34394b;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.story-panel label {
+  display: block;
+  margin: 14px 0 8px;
+  font-weight: bold;
+}
+
+.story-panel textarea,
+.story-panel select {
+  width: 100%;
+  padding: 13px;
+  background: #222635;
+  color: #fff;
+  border: 1px solid #454b60;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.story-panel textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.story-actions button {
+  flex: 1;
+  min-width: 130px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.story-scenes {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.story-scene {
+  background: #222635;
+  border: 1px solid #41465a;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.story-scene h3 {
+  color: #facc15;
+  margin-top: 0;
+}
+
+.story-scene p {
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.story-empty {
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  .story-studio {
+    padding: 10px;
+  }
+
+  .story-panel {
+    padding: 13px;
+  }
+}
