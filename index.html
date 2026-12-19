@@ -4,105 +4,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101626">
+  <meta name="theme-color" content="#10111a">
+  <meta name="description" content="EL SAKR TikTok PRO - أدوات صناعة المحتوى واستوديو الفيديو">
+  <title>EL SAKR TikTok PRO</title>
 
-  <meta name="description" content="EL_SAKR TikTok PRO - أدوات صناعة المحتوى وإرشادات أمان الحساب">
-
-  <title>EL_SAKR TikTok PRO</title>
-
-  <!-- Main Styles -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tools-style.css">
-
-  <!-- Security Styles -->
   <link rel="stylesheet" href="security-style.css">
   <link rel="stylesheet" href="security-ui-style.css">
-
-  <!-- Content Styles -->
   <link rel="stylesheet" href="content-tools.css">
-
-  <!-- Final App Design -->
   <link rel="stylesheet" href="app-final.css">
+  <link rel="stylesheet" href="video-studio.css">
 </head>
 
 <body>
 
-  <div class="app-container">
+  <header class="main-header">
+    <div class="logo">🦅 EL SAKR</div>
+    <p>EL SAKR TikTok PRO</p>
+  </header>
 
-    <header class="app-header">
-      <div class="logo">
-        <span>🦅</span>
-        <div>
-          <h1>EL_SAKR</h1>
-          <p>TIKTOK PRO</p>
-        </div>
-      </div>
-    </header>
+  <main class="main-container">
 
-    <main>
+    <section class="welcome-section">
+      <h1>مرحباً بك في EL SAKR</h1>
+      <p>منصتك لصناعة محتوى TikTok بطريقة أسهل.</p>
+    </section>
 
-      <section class="welcome-section">
-        <h2>مرحباً بك في EL_SAKR</h2>
-        <p>
-          مركز أدوات صناعة المحتوى وإرشادات أمان الحساب.
-        </p>
-      </section>
-
-      <section class="tools-grid">
-
-        <button class="tool-card" data-tool="content" type="button">
-          <span>🚀</span>
-          <h3>أدوات المحتوى</h3>
-          <p>أفكار ووصف وهاشتاجات.</p>
-        </button>
-
-        <button class="tool-card" data-tool="security" type="button">
-          <span>🛡️</span>
-          <h3>مركز الأمان</h3>
-          <p>قائمة إرشادات حماية الحساب.</p>
-        </button>
-
-        <button class="tool-card" data-tool="home" type="button">
-          <span>🏠</span>
-          <h3>الرئيسية</h3>
-          <p>العودة للصفحة الرئيسية.</p>
-        </button>
-
-      </section>
-
-      <section id="dynamicSection"></section>
-
-    </main>
-
-    <nav class="bottom-nav">
-
-      <button type="button" data-tool="home">
-        🏠
-        <span>الرئيسية</span>
-      </button>
-
-      <button type="button" data-tool="content">
-        🚀
-        <span>المحتوى</span>
-      </button>
-
-      <button type="button" data-tool="security">
-        🛡️
-        <span>الأمان</span>
-      </button>
-
+    <nav class="main-navigation">
+      <button type="button" data-tool="home">الرئيسية</button>
+      <button type="button" data-tool="content">أدوات المحتوى</button>
+      <button type="button" data-tool="security">حماية الحساب</button>
+      <button type="button" data-tool="video">استوديو الفيديو AI</button>
     </nav>
 
-  </div>
+    <section id="dynamicSection"></section>
 
-  <!-- JavaScript Files -->
+    <section id="videoStudioSection" hidden>
+      <section class="video-studio" dir="rtl">
+
+        <div class="studio-header">
+          <span class="studio-badge">EL SAKR AI</span>
+          <h2>🎬 استوديو صناعة الفيديو</h2>
+          <p>جهّز أفكارك وصورك لإنشاء فيديوهات TikTok.</p>
+        </div>
+
+        <div class="studio-card">
+          <label for="videoIdea">💡 اكتب فكرة الفيديو</label>
+          <textarea id="videoIdea"
+            placeholder="مثلاً: فيديو عن أجمل أهداف كرة القدم..."></textarea>
+
+          <label for="videoImage">🖼️ ارفع صورة (اختياري)</label>
+          <input type="file" id="videoImage" accept="image/*">
+
+          <div id="imagePreview" class="image-preview">
+            معاينة الصورة ستظهر هنا
+          </div>
+
+          <label for="videoStyle">🎨 أسلوب الفيديو</label>
+          <select id="videoStyle">
+            <option value="cinematic">سينمائي</option>
+            <option value="football">كرة قدم</option>
+            <option value="gaming">ألعاب</option>
+            <option value="educational">تعليمي</option>
+            <option value="social">سوشيال ميديا</option>
+          </select>
+
+          <label for="videoRatio">📱 مقاس الفيديو</label>
+          <select id="videoRatio">
+            <option value="9:16">عمودي 9:16 - TikTok</option>
+            <option value="16:9">أفقي 16:9</option>
+            <option value="1:1">مربع 1:1</option>
+          </select>
+
+          <button id="prepareVideoBtn" type="button">
+            ✨ تجهيز الفيديو
+          </button>
+
+          <div id="videoResult" class="video-result">
+            النتيجة ستظهر هنا
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 EL SAKR TikTok PRO</p>
+  </footer>
+
   <script src="tools.js" defer></script>
   <script src="security.js" defer></script>
   <script src="content-tools.js" defer></script>
   <script src="security-ui.js" defer></script>
   <script src="content-tools-ui.js" defer></script>
   <script src="app-integration.js" defer></script>
+  <script src="video-studio.js" defer></script>
   <script src="script.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll('[data-tool]');
+      const dynamicSection = document.getElementById("dynamicSection");
+      const videoSection = document.getElementById("videoStudioSection");
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const tool = button.dataset.tool;
+
+          if (tool === "video") {
+            dynamicSection.hidden = true;
+            videoSection.hidden = false;
+          } else {
+            videoSection.hidden = true;
+            dynamicSection.hidden = false;
+          }
+
+          if (tool === "home") {
+            dynamicSection.innerHTML = `
+              <div class="welcome-section">
+                <h2>🦅 EL SAKR TikTok PRO</h2>
+                <p>اختار الأداة اللي عايز تستخدمها.</p>
+              </div>
+            `;
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
