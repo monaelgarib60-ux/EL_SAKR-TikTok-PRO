@@ -1,296 +1,449 @@
 // ==========================================
 // EL_SAKR TikTok PRO
-// Main Application
+// Version 1.1
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    const tools = window.ElSakrTools;
+
+    if (!tools) {
+        alert("تعذر تحميل أدوات الصقر. راجع ملف tools.js");
+        return;
+    }
 
     const usernameInput = document.getElementById("username");
     const saveButton = document.getElementById("saveAccount");
     const accountMessage = document.getElementById("accountMessage");
 
-    const tools = window.ElSakrTools;
+    const main = document.querySelector("main");
 
-    // Load saved account
+    // ======================================
+    // ACCOUNT
+    // ======================================
+
     const savedUsername = localStorage.getItem("elsakr_username");
 
-    if (savedUsername && usernameInput) {
+    if (savedUsername) {
         usernameInput.value = savedUsername;
     }
 
-    // Save username
     saveButton.addEventListener("click", () => {
 
         let username = usernameInput.value.trim();
         username = username.replace(/^@/, "");
 
         if (!/^[a-zA-Z0-9._]{2,24}$/.test(username)) {
-            accountMessage.textContent = "اكتب اسم مستخدم صحيح.";
+
+            accountMessage.textContent = "اسم المستخدم غير صحيح.";
             accountMessage.style.color = "#f87171";
             return;
+
         }
 
         localStorage.setItem("elsakr_username", username);
 
-        accountMessage.textContent = "تم حفظ الحساب بنجاح ✓";
+        accountMessage.textContent = "تم حفظ اسم الحساب بنجاح ✓";
         accountMessage.style.color = "#4ade80";
 
     });
 
-    // Create application content
-    const main = document.querySelector("main");
+    // ======================================
+    // DYNAMIC SECTION
+    // ======================================
 
-    const toolSection = document.createElement("section");
-    toolSection.className = "section dynamic-section";
-    toolSection.id = "dynamicSection";
-    toolSection.hidden = true;
+    const dynamicSection = document.createElement("section");
 
-    main.appendChild(toolSection);
+    dynamicSection.id = "dynamicSection";
+    dynamicSection.className = "section dynamic-section";
+    dynamicSection.hidden = true;
 
-    // Navigation
+    main.appendChild(dynamicSection);
+
+    // ======================================
+    // COPY SYSTEM
+    // ======================================
+
+    async function copyText(text, button) {
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            button.textContent = "✓ تم النسخ";
+
+        } catch (error) {
+
+            const area = document.createElement("textarea");
+
+            area.value = text;
+            document.body.appendChild(area);
+
+            area.select();
+
+            const copied = document.execCommand("copy");
+
+            area.remove();
+
+            button.textContent = copied ? "✓ تم النسخ" : "تعذر النسخ";
+
+        }
+
+        setTimeout(() => {
+            button.textContent = "📋 نسخ النتيجة";
+        }, 2000);
+
+    }
+
+    function addCopyButton(container, text) {
+
+        const button = document.createElement("button");
+
+        button.className = "result-copy-btn";
+        button.textContent = "📋 نسخ النتيجة";
+
+        button.addEventListener("click", () => {
+            copyText(text, button);
+        });
+
+        container.appendChild(button);
+
+    }
+
+    // ======================================
+    // TOOL INTERFACE
+    // ======================================
+
+    function createInput(placeholder) {
+
+        const input = document.createElement("input");
+
+        input.type = "text";
+        input.placeholder = placeholder;
+        input.maxLength = 150;
+
+        return input;
+
+    }
+
+    function createButton(label, action) {
+
+        const button = document.createElement("button");
+
+        button.className = "primary-btn";
+        button.textContent = label;
+
+        button.addEventListener("click", action);
+
+        return button;
+
+    }
+
+    function createResult() {
+
+        const result = document.createElement("div");
+
+        result.id = "result";
+
+        return result;
+
+    }
+
+    // ======================================
+    // OPEN TOOLS
+    // ======================================
+
     function openTool(page) {
 
         const pages = {
 
-            security: {
-                title: "🛡️ مركز حماية الحساب",
-                description: "خطوات تساعدك في تأمين حسابك."
-            },
+            security: "🛡️ حماية الحساب",
 
-            analysis: {
-                title: "🔍 فحص المعلومات العامة",
-                description: "افحص اسم المستخدم والمعلومات المتاحة علنياً."
-            },
+            analysis: "🔍 فحص الحساب",
 
-            hashtags: {
-                title: "#️⃣ مولد الهاشتاجات",
-                description: "أنشئ هاشتاجات مناسبة لموضوع الفيديو."
-            },
+            hashtags: "#️⃣ مولد الهاشتاجات",
 
-            ideas: {
-                title: "💡 أفكار الفيديوهات",
-                description: "احصل على أفكار جديدة لصناعة المحتوى."
-            },
+            ideas: "💡 أفكار الفيديوهات",
 
-            captions: {
-                title: "✍️ كاتب وصف الفيديو",
-                description: "اكتب موضوع الفيديو لإنشاء وصف جذاب."
-            },
+            captions: "✍️ كاتب الوصف",
 
-            growth: {
-                title: "🚀 مساعد الانتشار",
-                description: "نصائح عملية لتحسين جودة المحتوى."
-            }
+            growth: "🚀 مساعد الانتشار"
 
         };
 
-        const data = pages[page];
+        if (!pages[page]) return;
 
-        if (!data) return;
+        dynamicSection.hidden = false;
 
-        toolSection.hidden = false;
+        dynamicSection.innerHTML = "";
 
-        let content = `
-            <div class="section-heading">
-                <h2>${data.title}</h2>
-                <span>EL SAKR PRO</span>
-            </div>
+        const heading = document.createElement("div");
 
-            <div class="account-box">
-                <p>${data.description}</p>
-                <div id="toolContent" style="margin-top:18px"></div>
-            </div>
-        `;
+        heading.className = "section-heading";
 
-        toolSection.innerHTML = content;
+        const title = document.createElement("h2");
+        title.textContent = pages[page];
 
-        const output = document.getElementById("toolContent");
+        const label = document.createElement("span");
+        label.textContent = "EL SAKR PRO";
+
+        heading.append(title, label);
+
+        const box = document.createElement("div");
+        box.className = "account-box";
+
+        dynamicSection.append(heading, box);
+
+        // ==================================
+        // HASHTAGS
+        // ==================================
 
         if (page === "hashtags") {
 
-            output.innerHTML = `
-                <label>موضوع الفيديو</label>
-                <input id="toolInput" placeholder="مثلاً: football"
-                style="width:100%;padding:14px;margin-top:10px;border-radius:10px;background:#080d19;color:white;border:1px solid #29364b">
+            const input = createInput("اكتب مجال الفيديو");
 
-                <button class="primary-btn" id="generateBtn">إنشاء الهاشتاجات</button>
+            const result = createResult();
 
-                <div id="result" style="margin-top:15px;line-height:2"></div>
-            `;
+            box.append(
+                input,
+                createButton("إنشاء الهاشتاجات", () => {
 
-            document.getElementById("generateBtn").onclick = () => {
+                    if (!input.value.trim()) {
+                        result.textContent = "اكتب موضوع الفيديو أولاً.";
+                        return;
+                    }
 
-                const topic = document.getElementById("toolInput").value;
+                    const text = tools.generateHashtags(input.value);
 
-                const result = tools.generateHashtags(topic);
+                    result.textContent = text;
 
-                document.getElementById("result").textContent = result;
+                    result.appendChild(
+                        createCopyButtonForResult(text)
+                    );
 
-            };
+                }),
+                result
+            );
 
         }
+
+        // ==================================
+        // CAPTIONS
+        // ==================================
 
         else if (page === "captions") {
 
-            output.innerHTML = `
-                <label>موضوع الفيديو</label>
-                <input id="toolInput" placeholder="اكتب موضوع الفيديو"
-                style="width:100%;padding:14px;margin-top:10px;border-radius:10px;background:#080d19;color:white;border:1px solid #29364b">
+            const input = createInput("موضوع الفيديو");
 
-                <button class="primary-btn" id="generateBtn">إنشاء الوصف</button>
+            const result = createResult();
 
-                <div id="result" style="margin-top:15px;line-height:2"></div>
-            `;
+            box.append(
+                input,
+                createButton("إنشاء وصف الفيديو", () => {
 
-            document.getElementById("generateBtn").onclick = () => {
+                    const text = tools.generateCaption(input.value);
 
-                const topic = document.getElementById("toolInput").value;
+                    result.textContent = text;
 
-                document.getElementById("result").textContent =
-                    tools.generateCaption(topic);
+                    result.appendChild(
+                        createCopyButtonForResult(text)
+                    );
 
-            };
+                }),
+                result
+            );
 
         }
+
+        // ==================================
+        // IDEAS
+        // ==================================
 
         else if (page === "ideas") {
 
-            output.innerHTML = `
-                <label>مجال المحتوى</label>
-                <input id="toolInput" placeholder="مثلاً: كرة القدم"
-                style="width:100%;padding:14px;margin-top:10px;border-radius:10px;background:#080d19;color:white;border:1px solid #29364b">
+            const input = createInput("مجال المحتوى");
 
-                <button class="primary-btn" id="generateBtn">اقترح أفكاراً</button>
+            const result = createResult();
 
-                <div id="result" style="margin-top:15px;line-height:2"></div>
-            `;
+            box.append(
+                input,
+                createButton("اقترح أفكاراً", () => {
 
-            document.getElementById("generateBtn").onclick = () => {
+                    const ideas = tools.generateIdeas(input.value);
 
-                const topic = document.getElementById("toolInput").value;
+                    result.innerHTML = "";
 
-                const ideas = tools.generateIdeas(topic);
+                    ideas.forEach(idea => {
 
-                document.getElementById("result").innerHTML = "";
+                        const item = document.createElement("div");
 
-                ideas.forEach(idea => {
+                        item.className = "tool-result-item";
+                        item.textContent = "💡 " + idea;
 
-                    const item = document.createElement("p");
-                    item.textContent = "💡 " + idea;
+                        result.appendChild(item);
 
-                    document.getElementById("result").appendChild(item);
+                    });
 
-                });
+                    addCopyButton(result, ideas.join("\n"));
 
-            };
+                }),
+                result
+            );
 
         }
+
+        // ==================================
+        // SECURITY
+        // ==================================
 
         else if (page === "security") {
 
-            output.innerHTML = `
-                <h3>قائمة حماية حسابك</h3>
-                <div id="result"></div>
-            `;
+            const title = document.createElement("h3");
 
-            const result = document.getElementById("result");
+            title.textContent = "قائمة حماية حسابك";
 
-            tools.getSecurityTips().forEach(tip => {
+            const result = createResult();
 
-                const item = document.createElement("p");
+            const tips = tools.getSecurityTips();
+
+            tips.forEach(tip => {
+
+                const item = document.createElement("div");
+
+                item.className = "tool-result-item";
                 item.textContent = "🛡️ " + tip;
-                item.style.marginTop = "12px";
 
                 result.appendChild(item);
 
             });
 
+            addCopyButton(result, tips.join("\n"));
+
+            box.append(title, result);
+
         }
+
+        // ==================================
+        // GROWTH
+        // ==================================
 
         else if (page === "growth") {
 
-            output.innerHTML = `
-                <h3>نصائح تطوير المحتوى</h3>
-                <div id="result"></div>
-            `;
+            const title = document.createElement("h3");
 
-            const result = document.getElementById("result");
+            title.textContent = "نصائح تطوير المحتوى";
 
-            tools.getGrowthTips().forEach(tip => {
+            const result = createResult();
 
-                const item = document.createElement("p");
+            const tips = tools.getGrowthTips();
+
+            tips.forEach(tip => {
+
+                const item = document.createElement("div");
+
+                item.className = "tool-result-item";
                 item.textContent = "🚀 " + tip;
-                item.style.marginTop = "12px";
 
                 result.appendChild(item);
 
             });
 
+            addCopyButton(result, tips.join("\n"));
+
+            box.append(title, result);
+
         }
+
+        // ==================================
+        // ACCOUNT ANALYSIS
+        // ==================================
 
         else if (page === "analysis") {
 
-            output.innerHTML = `
-                <label>اسم حساب TikTok</label>
+            const input = createInput("@username");
 
-                <input id="analysisInput"
-                placeholder="@username"
-                style="width:100%;padding:14px;margin-top:10px;border-radius:10px;background:#080d19;color:white;border:1px solid #29364b">
+            const result = createResult();
 
-                <button class="primary-btn" id="analysisBtn">فتح الحساب العام</button>
+            box.append(
+                input,
+                createButton("فتح الحساب العام", () => {
 
-                <div id="result" style="margin-top:15px"></div>
-            `;
+                    const username = input.value.trim().replace(/^@/, "");
 
-            document.getElementById("analysisBtn").onclick = () => {
+                    if (!/^[a-zA-Z0-9._]{2,24}$/.test(username)) {
 
-                let username = document.getElementById("analysisInput").value.trim();
-                username = username.replace(/^@/, "");
+                        result.textContent = "اكتب اسم مستخدم صحيح.";
+                        return;
 
-                if (!/^[a-zA-Z0-9._]{2,24}$/.test(username)) {
+                    }
 
-                    document.getElementById("result").textContent =
-                        "يرجى إدخال اسم مستخدم صحيح.";
+                    const link =
+                        "https://www.tiktok.com/@" +
+                        encodeURIComponent(username);
 
-                    return;
+                    result.innerHTML = "";
 
-                }
+                    const message = document.createElement("p");
 
-                const link = "https://www.tiktok.com/@" + encodeURIComponent(username);
+                    message.textContent =
+                        "تم تجهيز رابط الحساب العام. هذا لا يمثل فحصاً أمنياً داخلياً.";
 
-                const result = document.getElementById("result");
+                    const anchor = document.createElement("a");
 
-                result.innerHTML = `
-                    <p>تم تجهيز رابط الحساب العام.</p>
-                    <a href="${link}" target="_blank" rel="noopener noreferrer"
-                    style="color:#50a8ff">فتح حساب TikTok</a>
-                    <p style="margin-top:10px;color:#929db2">
-                    هذه ليست نتيجة فحص أمني داخلي للحساب.
-                    </p>
-                `;
+                    anchor.href = link;
+                    anchor.target = "_blank";
+                    anchor.rel = "noopener noreferrer";
+                    anchor.textContent = "فتح حساب TikTok";
 
-            };
+                    result.append(message, anchor);
+
+                }),
+                result
+            );
 
         }
 
-        toolSection.scrollIntoView({
+        dynamicSection.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
 
     }
 
-    // Tool cards
+    function createCopyButtonForResult(text) {
+
+        const button = document.createElement("button");
+
+        button.className = "result-copy-btn";
+        button.textContent = "📋 نسخ النتيجة";
+
+        button.addEventListener("click", () => {
+            copyText(text, button);
+        });
+
+        return button;
+
+    }
+
+    // ======================================
+    // TOOL CARDS
+    // ======================================
+
     document.querySelectorAll(".tool-card").forEach(card => {
 
         card.addEventListener("click", () => {
+
             openTool(card.dataset.page);
+
         });
 
     });
 
-    // Bottom navigation
-    document.querySelectorAll(".nav-item[data-page]").forEach(item => {
+    // ======================================
+    // BOTTOM NAVIGATION
+    // ======================================
+
+    document.querySelectorAll(".nav-item").forEach(item => {
 
         item.addEventListener("click", () => {
 
@@ -300,23 +453,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
             item.classList.add("active");
 
-            openTool(item.dataset.page);
+            const page = item.dataset.page;
+
+            if (page) {
+                openTool(page);
+            } else {
+                dynamicSection.hidden = true;
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
 
         });
 
     });
 
-    // Menu
+    // ======================================
+    // MENU
+    // ======================================
+
     document.getElementById("menuBtn").addEventListener("click", () => {
 
         alert(
-            "🦅 EL_SAKR TikTok PRO\n" +
-            "الإصدار 1.0.0\n" +
-            "Smart TikTok Assistant"
+            "🦅 EL_SAKR TikTok PRO\n\n" +
+            "الإصدار: 1.1\n" +
+            "مساعد حماية وتطوير محتوى TikTok"
         );
 
     });
 
-    console.log("EL_SAKR TikTok PRO Ready!");
+    console.log("EL_SAKR TikTok PRO Started!");
 
 });
