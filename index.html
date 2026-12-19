@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,39 +10,68 @@
     <title>EL_SAKR TikTok PRO</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tools-style.css">
+
 </head>
 
 <body>
 
 <div class="app-container">
 
+    <!-- HEADER -->
+
     <header class="top-header">
+
         <div class="brand">
+
             <div class="brand-logo">🦅</div>
+
             <div>
                 <h1>EL_SAKR</h1>
                 <span>TIKTOK PRO</span>
             </div>
+
         </div>
 
         <button class="menu-btn" id="menuBtn">☰</button>
+
     </header>
 
     <main>
 
+        <!-- WELCOME -->
+
         <section class="welcome-section">
+
             <div class="welcome-content">
-                <span class="welcome-label">SMART TIKTOK ASSISTANT</span>
-                <h2>مرحباً بك في<br><span>عالم الصقر</span></h2>
-                <p>حماية حسابك وتطوير محتواك في مكان واحد.</p>
+
+                <span class="welcome-label">
+                    SMART TIKTOK ASSISTANT
+                </span>
+
+                <h2>
+                    مرحباً بك في<br>
+                    <span>عالم الصقر</span>
+                </h2>
+
+                <p>
+                    حماية حسابك وتطوير محتواك في مكان واحد.
+                </p>
+
             </div>
+
             <div class="welcome-icon">🦅</div>
+
         </section>
 
+        <!-- STATS -->
+
         <section class="stats-grid">
+
             <div class="stat-card">
                 <span>🛡️</span>
                 <h3>حماية الحساب</h3>
@@ -53,73 +83,120 @@
                 <h3>تطوير المحتوى</h3>
                 <p>زيادة الانتشار</p>
             </div>
+
         </section>
 
+        <!-- TOOLS -->
+
         <section class="section">
+
             <div class="section-heading">
+
                 <h2>أدوات الصقر</h2>
                 <span>PRO TOOLS</span>
+
             </div>
 
             <div class="tools-grid">
 
                 <button class="tool-card" data-page="security">
+
                     <div class="tool-icon blue">🛡️</div>
+
                     <h3>حماية الحساب</h3>
                     <p>إرشادات أمان حسابك</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
                 <button class="tool-card" data-page="analysis">
+
                     <div class="tool-icon purple">🔍</div>
+
                     <h3>فحص الحساب</h3>
                     <p>مراجعة المعلومات العامة</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
                 <button class="tool-card" data-page="hashtags">
+
                     <div class="tool-icon pink">#️⃣</div>
+
                     <h3>مولد الهاشتاجات</h3>
                     <p>هاشتاجات حسب محتواك</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
                 <button class="tool-card" data-page="ideas">
+
                     <div class="tool-icon orange">💡</div>
+
                     <h3>أفكار الفيديوهات</h3>
                     <p>أفكار جديدة لمحتواك</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
                 <button class="tool-card" data-page="captions">
+
                     <div class="tool-icon green">✍️</div>
+
                     <h3>كاتب الوصف</h3>
                     <p>وصف جذاب لفيديوهاتك</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
                 <button class="tool-card" data-page="growth">
+
                     <div class="tool-icon gold">📈</div>
+
                     <h3>مساعد الانتشار</h3>
                     <p>نصائح لتحسين المشاهدات</p>
+
                     <span class="tool-arrow">←</span>
+
                 </button>
 
             </div>
+
         </section>
 
+        <!-- ACCOUNT -->
+
         <section class="section account-section">
+
             <div class="section-heading">
+
                 <h2>حسابك على TikTok</h2>
                 <span>ACCOUNT</span>
+
             </div>
 
             <div class="account-box">
-                <label for="username">اسم المستخدم</label>
+
+                <label for="username">
+                    اسم المستخدم
+                </label>
 
                 <div class="username-input">
+
                     <span>@</span>
-                    <input id="username" type="text" placeholder="اكتب اسم حسابك">
+
+                    <input
+                        id="username"
+                        type="text"
+                        placeholder="اكتب اسم حسابك"
+                        maxlength="24"
+                    >
+
                 </div>
 
                 <button id="saveAccount" class="primary-btn">
@@ -127,48 +204,73 @@
                 </button>
 
                 <p id="accountMessage"></p>
+
             </div>
+
         </section>
 
+        <!-- PRO BANNER -->
+
         <section class="section">
+
             <div class="pro-banner">
+
                 <span>⚡</span>
+
                 <div>
+
                     <h3>قوة الصقر بين يديك</h3>
-                    <p>أدوات ذكية لتطوير تجربتك على TikTok.</p>
+
+                    <p>
+                        أدوات ذكية لتطوير تجربتك على TikTok.
+                    </p>
+
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
+    <!-- DYNAMIC TOOLS NAVIGATION -->
+
     <nav class="bottom-nav">
 
         <button class="nav-item active">
+
             <span>⌂</span>
             <small>الرئيسية</small>
+
         </button>
 
         <button class="nav-item" data-page="security">
+
             <span>🛡️</span>
             <small>الحماية</small>
+
         </button>
 
         <button class="nav-item" data-page="growth">
+
             <span>🚀</span>
             <small>الانتشار</small>
+
         </button>
 
         <button class="nav-item" data-page="ideas">
+
             <span>💡</span>
             <small>الأفكار</small>
+
         </button>
 
     </nav>
 
 </div>
 
-<!-- Load tools before main application -->
+<!-- APPLICATION SCRIPTS -->
+
 <script src="tools.js"></script>
 <script src="script.js"></script>
 
