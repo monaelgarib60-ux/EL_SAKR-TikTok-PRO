@@ -1,0 +1,126 @@
+
+/* EL_SAKR TikTok PRO - Security Styles */
+
+.security-container {
+  width: 100%;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.security-header {
+  margin-bottom: 20px;
+}
+
+.security-header h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.security-header p {
+  color: #aeb6ca;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.security-progress {
+  background: #171d2d;
+  border: 1px solid #29334c;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.security-progress-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.security-progress-bar {
+  height: 9px;
+  background: #303950;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.security-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1677ff, #9b5cff);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.security-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #171d2d;
+  border: 1px solid #29334c;
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 11px;
+}
+
+.security-check input {
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
+  accent-color: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.security-check-content {
+  flex: 1;
+}
+
+.security-check-content h3 {
+  font-size: 15px;
+  margin: 0 0 7px;
+  color: #ffffff;
+}
+
+.security-check-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #aeb6ca;
+  margin: 0;
+}
+
+.security-importance {
+  display: inline-block;
+  margin-top: 9px;
+  color: #bda5ff;
+  font-size: 11px;
+}
+
+.security-complete {
+  border-color: #287b63;
+  background: #142a29;
+}
+
+.security-note {
+  padding: 14px;
+  margin-top: 18px;
+  background: #20243a;
+  border: 1px solid #594b91;
+  border-radius: 12px;
+  color: #d5d2ff;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.security-reset {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, #286cff, #8b4dff);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
