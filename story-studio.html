@@ -1,0 +1,36 @@
+
+<section class="story-studio" dir="rtl">
+  <div class="story-heading">
+    <h2>🦅 EL_SAKR AI STORY MAKER</h2>
+    <p>حوّل فكرتك إلى قصة سينمائية متعددة المشاهد</p>
+  </div>
+
+  <div class="story-panel">
+    <label for="storyInput">📝 اكتب قصتك</label>
+    <textarea
+      id="storyInput"
+      placeholder="مثلاً: طفل يحلم أن يصبح لاعب كرة قدم مشهوراً..."
+    ></textarea>
+
+    <label for="sceneCount">🎬 عدد المشاهد</label>
+    <select id="sceneCount">
+      <option value="3">3 مشاهد</option>
+      <option value="5" selected>5 مشاهد</option>
+    </select>
+
+    <div class="story-actions">
+      <button type="button" id="generateScenesBtn">
+        ✨ تقسيم القصة
+      </button>
+      <button type="button" id="downloadScenesBtn">
+        📥 تحميل الأوصاف
+      </button>
+    </div>
+
+    <div id="storyScenes" class="story-scenes">
+      <div class="story-empty">
+        اكتب قصتك واضغط تقسيم القصة لعرض المشاهد.
+      </div>
+    </div>
+  </div>
+</section>
