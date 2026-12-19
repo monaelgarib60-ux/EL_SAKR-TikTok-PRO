@@ -1,0 +1,44 @@
+
+<section class="video-studio" dir="rtl">
+  <div class="studio-header">
+    <span class="studio-badge">EL SAKR AI</span>
+    <h2>🎬 استوديو صناعة الفيديو</h2>
+    <p>حوّل أفكارك وصورك إلى محتوى إبداعي.</p>
+  </div>
+
+  <div class="studio-card">
+    <label for="videoIdea">💡 اكتب فكرة الفيديو</label>
+    <textarea id="videoIdea" placeholder="مثلاً: فيديو عن أجمل أهداف كرة القدم..."></textarea>
+
+    <label for="videoImage">🖼️ ارفع صورة (اختياري)</label>
+    <input type="file" id="videoImage" accept="image/*">
+
+    <div id="imagePreview" class="image-preview">
+      معاينة الصورة ستظهر هنا
+    </div>
+
+    <label for="videoStyle">🎨 أسلوب الفيديو</label>
+    <select id="videoStyle">
+      <option value="cinematic">سينمائي</option>
+      <option value="football">كرة قدم</option>
+      <option value="gaming">ألعاب</option>
+      <option value="educational">تعليمي</option>
+      <option value="social">سوشيال ميديا</option>
+    </select>
+
+    <label for="videoRatio">📱 مقاس الفيديو</label>
+    <select id="videoRatio">
+      <option value="9:16">عمودي 9:16 - TikTok</option>
+      <option value="16:9">أفقي 16:9</option>
+      <option value="1:1">مربع 1:1</option>
+    </select>
+
+    <button id="prepareVideoBtn" type="button">
+      ✨ تجهيز الفيديو
+    </button>
+
+    <div id="videoResult" class="video-result">
+      النتيجة ستظهر هنا
+    </div>
+  </div>
+</section>
